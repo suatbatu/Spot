@@ -13,11 +13,13 @@ import SwiftUI
 struct DetailMapView: View {
     @Binding var detailMapShown: Bool
     let refreshes: [RefreshWrapper]
+    /// Locations of Google trackers can only be shown once their key was recovered
+    var needsOwnerKey = true
     @State var smallMapFinishedLoading = false
     @ObservedObject var tokenManager = TokenManager.sharedInstance
 
     var body: some View {
-        let annotations = tokenManager.ownerKey == nil ? [] : getMapAnnotations(refreshes: refreshes).map { MapAnnotation(mapLocation: $0) }
+        let annotations = needsOwnerKey && tokenManager.ownerKey == nil ? [] : getMapAnnotations(refreshes: refreshes).map { MapAnnotation(mapLocation: $0) }
 
         ZStack {
             if let first = annotations.first {
@@ -84,10 +86,11 @@ struct StaticMapView: View {
 
 func getMapAnnotations(refreshes: [RefreshWrapper]) -> [MapLocation] {
     var annotations: [MapLocation] = []
+    var seen = Set<SIMD2<Double>>()
 
     for refresh in refreshes {
         for report in refresh.reports {
-            if let decryptedLocation = report.decryptedLocation, let accuracy = report.accuracy, !annotations.contains(where: { $0.location.latitude == decryptedLocation.latitude && $0.location.longitude == decryptedLocation.longitude }) {
+            if let decryptedLocation = report.decryptedLocation, let accuracy = report.accuracy, seen.insert(SIMD2(decryptedLocation.latitude, decryptedLocation.longitude)).inserted {
                 let annotation = MapLocation(location: CLLocationCoordinate2D(latitude: decryptedLocation.latitude, longitude: decryptedLocation.longitude), date: report.time, accuracy: Double(accuracy), publishDate: refresh.time)
                 annotations.append(annotation)
             }

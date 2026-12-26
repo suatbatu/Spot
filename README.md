@@ -2,6 +2,8 @@
 
 Spot is an unofficial iPhone and iPad client for Google Find My Device / Find Hub trackers.
 
+> This is a modified version of [leonboe1/Spot](https://github.com/leonboe1/Spot), changed in December 2026 to also show Samsung SmartTags. See [Samsung SmartTags](#samsung-smarttags).
+
 ## Screenshots
 
 <p align="center">
@@ -20,6 +22,19 @@ Spot is an unofficial iPhone and iPad client for Google Find My Device / Find Hu
 - Report real sightings of your own nearby trackers, including during background Bluetooth scanning when permission is granted.
 
 Pair commercial trackers using a compatible Android phone. ESP32 tracker creation is available through Add Device → Create Own Device. For the ESP32 firmware and an explanation of how it works, see [GoogleFindMyTools](https://github.com/leonboe1/GoogleFindMyTools).
+
+## Samsung SmartTags
+
+Sign in with a Samsung account, from the tracker list or from Settings, and the SmartTags of that account appear below your Google trackers with their last known location and the last seven days of history. The sign-in happens on Samsung's own page in the system's sign-in browser; the app never sees the password.
+
+What to expect:
+
+- The location is the last one Samsung's network reported. A refresh reads it again; it cannot make the tag report a new one.
+- A sound request reaches the tag through a Samsung Galaxy phone or tablet near it. With none around, nothing sounds.
+- With end-to-end encryption turned on in SmartThings, the location is encrypted and is not shown.
+- Samsung has no public API for this. The app speaks the protocol of Samsung's own apps, which Samsung can change at any time, and is not affiliated with or endorsed by Samsung.
+
+The protocol lives in `Packages/SamsungFind`, with tests that run on a Mac: `swift test --package-path Packages/SamsungFind`.
 
 ## Build
 
@@ -42,20 +57,21 @@ xcodebuild -project Spot.xcodeproj -scheme Spot -configuration Release \
 ## Source layout
 
 - `Spot/`: SwiftUI app, Bluetooth communication, account authentication, encrypted network requests, and local persistence.
+- `Packages/SamsungFind/`: Samsung Account sign-in and the SmartThings requests for SmartTags.
 - `Licenses/`: notices for third-party code and public package dependencies.
 
 ## Data and service limitations
 
-Sign-in happens in an embedded Google web view. Persistent authentication tokens, owner and shared encryption keys, and FCM/GCM credentials are stored locally in Keychain. Ordinary preferences remain in UserDefaults, and location history uses Core Data. Logging out clears authentication and stored Keychain credentials but retains local location history.
+Sign-in happens in an embedded Google web view. Persistent authentication tokens, owner and shared encryption keys, and FCM/GCM credentials are stored locally in Keychain. Ordinary preferences remain in UserDefaults, and location history uses Core Data. Logging out clears authentication and stored Keychain credentials but retains local location history. The Samsung sign-in is also kept in Keychain, and has its own sign-out in Settings.
 
 The Bluetooth discovery flow matches trackers against the signed-in account's device list before reporting. Location collection uses the existing Core Location freshness and accuracy filters. Ordinary sighting uploads follow the `uploadInterval` setting, which defaults to disabled. Automatic unwanted-tracking-mode resets attempt a location upload before sending the Bluetooth command, regardless of whether the upload succeeds. Background updates depend on system scheduling and granted permissions.
 
-This app uses unofficial service protocols. Service changes can break login, push delivery, device management, or location retrieval. This release has no guarantee of service compatibility and is not affiliated with or endorsed by Google.
+This app uses unofficial service protocols. Service changes can break login, push delivery, device management, or location retrieval. This release has no guarantee of service compatibility and is not affiliated with or endorsed by Google or Samsung.
 
 ## License and icon
 
-Copyright © 2024–2026 Leon Böttger. The application code is licensed under **GNU GPL version 3 only**, subject to the third-party notices. See [LICENSE](LICENSE) for the full license and [LICENSING.md](LICENSING.md) for scope.
+Copyright © 2024–2026 Leon Böttger; SmartTag support added in December 2026 by the maintainers of this fork. The application code is licensed under **GNU GPL version 3 only**, subject to the third-party notices. See [LICENSE](LICENSE) for the full license and [LICENSING.md](LICENSING.md) for scope.
 
-**The Spot app icon is excluded from the open-source license. All rights to the icon artwork are reserved.** This includes the images in `Spot/Assets.xcassets/AppIcon.appiconset/` and `Spot/Assets.xcassets/AppIconHighRes.imageset/`. Obtain separate permission to reuse or redistribute the icon, or replace these assets before distributing your own build.
+The original Spot icon is excluded from the open-source license, so this fork uses its own.
 
 Third-party code retains its own license.

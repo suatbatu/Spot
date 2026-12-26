@@ -1,0 +1,31 @@
+SamsungAccount and SmartThingsClient are Swift ports of parts of these projects: the first's
+account.py and smartthings.py (sign-in, listing and locating tags), and the ring request of the
+second's utils.py. The protocol was checked against the notes in uTag's wiki
+(https://github.com/KieronQuinn/uTag/wiki), which also document the location history request;
+uTag is GPL-3.0 and none of its code is used here.
+
+ha-smartthings-find (https://github.com/fapgomes/ha-smartthings-find)
+Copyright (c) 2025 1bobby-git
+
+HA-SmartThings-Find (https://github.com/PixelShober/HA-SmartThings-Find)
+Copyright (c) 2024 Benedikt Frey
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

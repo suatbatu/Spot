@@ -1,0 +1,50 @@
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    name: Tests and unsigned app (${{ matrix.runner }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # Xcode 16 and Xcode 26
+        runner: [macos-15, macos-26]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test SamsungFind
+        run: swift test --package-path Packages/SamsungFind
+      - name: Build
+        run: |
+          xcodebuild -version
+          set -o pipefail
+          xcodebuild -project Spot.xcodeproj -scheme Spot -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build | tee build.log \
+            | grep -E --line-buffered 'error:|warning: .*(Samsung|SmartTag)|BUILD (SUCCEEDED|FAILED)'
+      - name: Package
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/Spot.app Payload/
+          zip -qry Spot-unsigned.ipa Payload
+      # Unsigned: it has to be signed with your own Apple account before an iPhone accepts it
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Spot-unsigned-${{ matrix.runner }}
+          path: Spot-unsigned.ipa
+          if-no-files-found: error
+      - if: failure()
+        run: grep -nE 'error:|fatal' -A4 build.log | head -150

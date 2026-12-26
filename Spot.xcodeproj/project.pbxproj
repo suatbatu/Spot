@@ -11,6 +11,7 @@
 		EB1468D92D07174300651914 /* LUI in Frameworks */ = {isa = PBXBuildFile; productRef = EB1468D82D07174300651914 /* LUI */; };
 		EB1468DC2D07175000651914 /* SwiftProtobuf in Frameworks */ = {isa = PBXBuildFile; productRef = EB1468DB2D07175000651914 /* SwiftProtobuf */; };
 		EB1469432D072BE500651914 /* CryptoSwift in Frameworks */ = {isa = PBXBuildFile; productRef = EB1469422D072BE500651914 /* CryptoSwift */; };
+		5A4D530000000000000000A3 /* SamsungFind in Frameworks */ = {isa = PBXBuildFile; productRef = 5A4D530000000000000000A2 /* SamsungFind */; };
 		EB66AFFB2D0C5DBF004DD681 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = EB66AFFA2D0C5DBF004DD681 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
@@ -53,6 +54,7 @@
 				EB1468D92D07174300651914 /* LUI in Frameworks */,
 				EB1469432D072BE500651914 /* CryptoSwift in Frameworks */,
 				EB1468DC2D07175000651914 /* SwiftProtobuf in Frameworks */,
+				5A4D530000000000000000A3 /* SamsungFind in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -100,6 +102,7 @@
 				EB1468D82D07174300651914 /* LUI */,
 				EB1468DB2D07175000651914 /* SwiftProtobuf */,
 				EB1469422D072BE500651914 /* CryptoSwift */,
+				5A4D530000000000000000A2 /* SamsungFind */,
 			);
 			productName = Spot;
 			productReference = EB5079CF2D07162500557E8F /* Spot.app */;
@@ -132,6 +135,7 @@
 			packageReferences = (
 				EB14687B2D0716F000651914 /* XCRemoteSwiftPackageReference "SwiftECC" */,
 				EB1468D72D07174300651914 /* XCLocalSwiftPackageReference "Packages/LUI" */,
+				5A4D530000000000000000A1 /* XCLocalSwiftPackageReference "Packages/SamsungFind" */,
 				EB1468DA2D07175000651914 /* XCRemoteSwiftPackageReference "swift-protobuf" */,
 				EB1469412D072BE500651914 /* XCRemoteSwiftPackageReference "CryptoSwift" */,
 			);
@@ -318,7 +322,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.leonboettger.spot;
+				PRODUCT_BUNDLE_IDENTIFIER = com.suatbatu.spot;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = NO;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -359,7 +363,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.leonboettger.spot;
+				PRODUCT_BUNDLE_IDENTIFIER = com.suatbatu.spot;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = NO;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -397,6 +401,10 @@
 		EB1468D72D07174300651914 /* XCLocalSwiftPackageReference "Packages/LUI" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/LUI;
+		};
+		5A4D530000000000000000A1 /* XCLocalSwiftPackageReference "Packages/SamsungFind" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/SamsungFind;
 		};
 /* End XCLocalSwiftPackageReference section */
 
@@ -447,6 +455,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = EB1469412D072BE500651914 /* XCRemoteSwiftPackageReference "CryptoSwift" */;
 			productName = CryptoSwift;
+		};
+		5A4D530000000000000000A2 /* SamsungFind */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5A4D530000000000000000A1 /* XCLocalSwiftPackageReference "Packages/SamsungFind" */;
+			productName = SamsungFind;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

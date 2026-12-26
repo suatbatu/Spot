@@ -21,4 +21,8 @@ enum DeviceOnlyKeys: String, RawRepresentable {
     case backgroundScanning
     case uploadInterval
     case automaticallyDisableUnwantedTrackingMode
+
+    case samsungGrant
+    case samsungDeviceId
+    case samsungTags
 }

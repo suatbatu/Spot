@@ -43,6 +43,8 @@ struct ContentView: View {
                     }
                 }
             }
+
+            SamsungAccountSection()
         }, firstIntroductionView: {
             BluetoothPermissionView()
         })

@@ -62,6 +62,8 @@ struct DeviceListView: View {
                     refresh()
                 }
             }
+
+            SmartTagSection()
         }
         .luiSheet(isPresented: $showAddDeviceSheet, content: {
             AddDeviceView(showAddDeviceSheet: $showAddDeviceSheet, refresh: refresh)
@@ -96,6 +98,10 @@ struct DeviceListView: View {
 
     func refresh() {
         refreshing = true
+
+        Task {
+            await SamsungManager.sharedInstance.refresh()
+        }
 
         refreshDeviceList {
             refreshing = false

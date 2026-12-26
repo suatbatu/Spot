@@ -6,14 +6,9 @@ Except for the exclusions below, the Spot source code and documentation are lice
 
 This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for details.
 
-## Excluded app icon artwork
+## App icon artwork
 
-The following artwork is **not licensed under the GPL or any other open-source license**:
-
-- All icon artwork in `Spot/Assets.xcassets/AppIcon.appiconset/`
-- All icon artwork in `Spot/Assets.xcassets/AppIconHighRes.imageset/`
-
-Copyright © Leon Böttger. All rights reserved. The GPL grant for the source code does not grant permission to reuse or redistribute this artwork. Obtain separate permission from the copyright holder, or replace the icon artwork before distributing a build or fork.
+The icon artwork of the original Spot is not licensed under the GPL and is not part of this fork. The icons in `Spot/Assets.xcassets/AppIcon.appiconset/` and `Spot/Assets.xcassets/AppIconHighRes.imageset/` were drawn for this fork and are covered by the GPL grant above, like the rest of its changes.
 
 ## Third-party material
 
